@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://maxnurnus.com/sitemap.xml

@@ -1,0 +1,864 @@
+.home-list {
+  padding-top: 0;
+}
+
+/* Variables */
+:root {
+  --main-bg-color: #ffffff;
+  --main-text-color: #0e0e10;
+  --secondary-text-color: #4b5563;
+  --main-link-color: #0e0e10;
+  --main-hover-color: #0e0e10;
+  --accent-4: #a855f7;
+  --sidebar-bg-color: #0b1220;
+  /* deep navy */
+  --sidebar-text-color: #f8fafc;
+  /* slate-50 */
+  --sidebar-hover-color: #ffffff;
+
+  --border-color: rgba(99, 102, 241, .25);
+  /* indigo tint */
+  --rule-color: #e5e7eb;
+  /* neutral hairlines: footer, reviews list */
+
+  /* Desktop grid: the sidebar takes what is left of a centered text column */
+  --content-width: 700px;
+  --sidebar-width: max(200px, calc(50vw - 36px - var(--content-width) / 2));
+  /* 36px = gap between sidebar and text */
+}
+
+/* Fonts: use system stack to avoid extra assets */
+@font-face {
+  font-family: system-ui;
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: local(".SFNSText-Light"), local(".HelveticaNeueDeskInterface-Light"), local(".LucidaGrandeUI"), local("Ubuntu Light"), local("Segoe UI Light"), local("Roboto-Light"), local("DroidSans"), local("Tahoma");
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--main-bg-color);
+  color: var(--main-text-color);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  font-size: clamp(0.96rem, 0.5vw + 0.5rem, 1rem);
+  line-height: 1.58;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: 1.36em;
+  margin: 0 0 .3em;
+  padding-top: 1px;
+}
+
+h2 {
+  font-size: 1.25em;
+  margin: 1.4em 0 1.03em;
+}
+
+h3 {
+  font-size: 1.36em;
+  margin: 1.5em 0 .75em;
+}
+
+/* Links with animated underline and hue shift */
+/* Playful but elegant links */
+a {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(90deg, var(--main-link-color), var(--main-link-color));
+  background-size: 0% 1.5px;
+  /* start hidden */
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size .18s ease, color .18s ease, text-underline-offset .18s ease;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--main-hover-color);
+  background-size: 100% 1.5px;
+  /* reveal underline */
+  text-underline-offset: 3px;
+}
+
+/* Teasers layout (simple, text-first) */
+.teaser {
+  margin: 0 8% .6em;
+  padding-bottom: 1em;
+  border-bottom: 1px dashed rgba(99, 102, 241, .25);
+}
+
+.teaser-title {
+  margin: 0 0 .04em;
+}
+
+.teaser-summary {
+  margin: 0 0 .1em;
+  color: var(--main-text-color);
+  opacity: .92;
+}
+
+/* Ensure teaser summary margin overrides generic #summary rule */
+.teaser header #summary {
+  margin: 0 0 .06em;
+}
+
+.teaser-date {
+  color: var(--secondary-text-color);
+  font-size: .92em;
+  font-variant-numeric: tabular-nums;
+}
+
+hr {
+  color: #eee;
+  background-color: var(--main-bg-color);
+  height: 1px;
+  border: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Button chips */
+a.btn {
+  background: linear-gradient(135deg, var(--main-link-color), var(--accent-4));
+  color: var(--sidebar-text-color);
+  padding: .7em .7em;
+  margin-top: 1em;
+  font-size: .85em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border: none;
+  border-radius: .6em;
+}
+
+a.btn:hover {
+  color: #fff;
+  filter: brightness(1.05);
+}
+
+/* Sidebar with a subtle gradient top border */
+aside {
+  background-color: var(--sidebar-bg-color);
+  background-image: linear-gradient(to right, rgba(37, 99, 235, .15), rgba(139, 92, 246, .15));
+  text-align: center;
+  font-size: 16px;
+  color: var(--sidebar-text-color);
+}
+
+aside,
+aside a {
+  text-decoration: none;
+  color: var(--sidebar-text-color);
+  background-image: none !important;
+}
+
+aside a:hover {
+  color: var(--sidebar-hover-color);
+  background-image: none !important;
+}
+
+/* Underline the section the reader is in */
+aside a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.site-title {
+  font-size: 1.36em;
+  letter-spacing: .03em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+}
+
+/* Tighten title → summary spacing everywhere (index + article) */
+.teaser header h1,
+main article header h1 {
+  margin-bottom: .3em !important;
+}
+
+.teaser header h1+p,
+.teaser header h1+#summary,
+main article header h1+p,
+main article header h1+#summary,
+header h1+#summary {
+  margin-top: 0 !important;
+}
+
+/* Guard: if #summary ever gets a top margin from elsewhere */
+#summary {
+  margin-top: 0 !important;
+}
+
+/* Add a touch of space below the summary before the date */
+.teaser header #summary,
+main article header #summary {
+  margin-bottom: .5em !important;
+}
+
+/* Remove default paragraph margins inside summary and stop collapsing */
+.teaser header #summary,
+main article header #summary {
+  display: flow-root;
+}
+
+.teaser header #summary>p,
+main article header #summary>p {
+  margin-top: 0 !important;
+}
+
+/* Optional: keep paragraphs tight as a block; adjust bottom if desired */
+.teaser header #summary>p:last-child,
+main article header #summary>p:last-child {
+  margin-bottom: 0;
+}
+
+.site-title:hover,
+aside nav ul li a:hover {
+  text-shadow: 0 3px 10px rgba(0, 0, 0, .25);
+}
+
+/* Pronounced text hierarchy */
+.site-title {
+  font-weight: 600;
+}
+
+main article header h1 {
+  /* Match front-page teaser title */
+  font-size: clamp(1.15rem, 0.9rem + 0.8vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  margin: 0 0 .08em;
+}
+
+main article h2 {
+  font-size: clamp(1.28rem, 0.9rem + 1.3vw, 1.68rem);
+  font-weight: 600;
+  margin-top: 1.6em;
+  margin-bottom: 0.7em;
+}
+
+main article h3 {
+  font-size: clamp(1.08rem, 0.85rem + 0.8vw, 1.32rem);
+  font-weight: 600;
+  margin-top: 1.2em;
+  margin-bottom: 0.5em;
+}
+
+/* Ensure heading links are clean */
+main article h1 a,
+main article h2 a,
+main article h3 a {
+  background-image: none;
+  text-decoration: none;
+}
+
+/* In-article links: always-visible, subtle underline */
+/* Scope to the content container to avoid headings/teasers/nav/footer */
+main article>div a:not(.btn) {
+  color: inherit;
+  /* no color change */
+  background-image: none;
+  /* override global animated underline */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  /* subtle */
+  text-underline-offset: 3px;
+  /* readable distance */
+  text-decoration-color: #000;
+  /* solid black underline */
+}
+
+main article>div a:not(.btn):hover,
+main article>div a:not(.btn):focus-visible {
+  color: inherit;
+  /* keep text color same */
+  text-decoration-color: #000;
+  /* stay black on hover */
+}
+
+/* Lead paragraph */
+main article>div>p:first-of-type {
+  font-size: 1.04em;
+  line-height: 1.6;
+  color: var(--main-text-color);
+  opacity: .98;
+}
+
+/* List markers slightly tinted */
+main article ul li::marker {
+  color: var(--main-link-color);
+}
+
+/* Teaser titles on index */
+.teaser-title {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.teaser-title {
+  font-size: clamp(1.15rem, 0.9rem + 0.8vw, 1.45rem);
+}
+
+
+
+/* Front-page titles: subtle underline appears all at once (no slide) */
+.teaser-title a,
+.teaser-title a:hover,
+.teaser-title a:focus-visible {
+  color: inherit;
+}
+
+.teaser-title a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  /* hidden by default */
+  text-decoration-thickness: 1px;
+  /* match site title line thickness */
+  text-underline-offset: 7px;
+  /* nudge lower to match site title border */
+  transition: text-decoration-color 140ms ease;
+  background-image: none;
+  /* override any background underline */
+  text-decoration-skip-ink: auto;
+}
+
+.teaser-title a:hover,
+.teaser-title a:focus-visible {
+  text-decoration-color: #000;
+  /* black underline to match request */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teaser-title a {
+    transition: none;
+  }
+}
+
+#summary {
+  color: var(--main-text-color);
+  font-size: 1.05em;
+  font-weight: 300;
+  line-height: 1.15;
+  margin: 0 0 .45em;
+}
+
+#date {
+  color: var(--secondary-text-color);
+  font-size: .9em;
+  font-weight: 300;
+  line-height: 1.15;
+}
+
+aside div {
+  padding: 0;
+  margin: 0;
+}
+
+aside div img {
+  border-radius: 50%;
+  max-width: 140px;
+}
+
+aside div p {
+  margin: 0;
+  font-size: .92em;
+}
+
+aside nav ul li {
+  display: inline;
+  line-height: 1.5em;
+  font-size: 1.2em;
+  text-transform: lowercase;
+}
+
+main {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+
+
+main .pagination {
+  margin: 8% 0 6%;
+  height: 20px;
+}
+
+main .pagination a {
+  background-color: var(--main-bg-color);
+  color: var(--main-text-color);
+  font-size: 1em;
+  font-weight: 300;
+  border: none;
+}
+
+/* Match teaser vertical rhythm */
+main article {
+  margin: 0 8% 2%;
+}
+
+
+
+main article header p {
+  color: var(--secondary-text-color);
+  font-size: 1.04em;
+  font-weight: 300;
+  margin-bottom: -0.1em;
+}
+
+/* Match teaser summary/date spacing on article pages */
+main article header #summary {
+  margin: 0 0 .06em;
+  opacity: .92;
+}
+
+main article header #date {
+  font-size: .92em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quote bar: match the sidebar background dark blue */
+main article blockquote {
+  margin: 0 10px;
+  padding: 0 30px 0 15px;
+  border-left: 5px solid var(--sidebar-bg-color);
+}
+
+/* Inline code and pre (stay minimal, light background) */
+pre,
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+pre {
+  background: rgba(2, 6, 23, .035);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+  overflow: auto;
+}
+
+code {
+  background: rgba(2, 6, 23, .05);
+  padding: .08em .35em;
+  border-radius: .35em;
+}
+
+/* Review list tweaks */
+.reviews-date {
+  color: var(--secondary-text-color);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Reviews page layout and rhythm */
+.reviews-list {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+/* Date column, then title; wrapped titles stay in their column */
+.reviews-item {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 1.4em;
+  align-items: baseline;
+  padding: .2em 0;
+}
+
+/* Slightly denser line height only within the reviews list */
+.reviews-list .reviews-item,
+.reviews-list .reviews-item a {
+  line-height: 1.4;
+}
+
+/* Add extra space before the next section heading on reviews page */
+.reviews-page>ul.reviews-list+h2 {
+  margin-top: 1em;
+  /* slightly less space before Other */
+}
+
+/* Reviews page: tighten space above the first section heading */
+.reviews-page>h2:first-of-type {
+  margin-top: 1em;
+  /* a bit more space before Board Games */
+  /* was default .6em via desktop heading rules */
+}
+
+/* Reviews page: make section headings smaller (Board Games, Other) */
+.reviews-page>h2 {
+  font-size: 1.14em;
+  /* smaller than global/article h2 clamp */
+}
+
+/* Mobile: title first, date below, the whole row is tappable */
+@media screen and (max-width: 799px) {
+  .reviews-item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: relative;
+    padding: .5em 0;
+    border-top: 1px solid var(--rule-color);
+  }
+
+  .reviews-item:last-child {
+    border-bottom: 1px solid var(--rule-color);
+  }
+
+  .reviews-date {
+    order: 2;
+    font-size: .85em;
+  }
+
+  .reviews-item a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+/* Reviews page: make review links behave like front-page titles (hover underline appears) */
+.reviews-page .reviews-list a,
+.reviews-page .reviews-list a:hover,
+.reviews-page .reviews-list a:focus-visible {
+  color: inherit;
+  /* no color change */
+}
+
+.reviews-page .reviews-list a {
+  background-image: none;
+  /* override global animated underline */
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  /* hidden by default */
+  text-decoration-thickness: 1px;
+  /* match teaser title thickness */
+  text-underline-offset: 6px;
+  /* match teaser title offset */
+  transition: text-decoration-color 140ms ease;
+  text-decoration-skip-ink: auto;
+}
+
+.reviews-page .reviews-list a:hover,
+.reviews-page .reviews-list a:focus-visible {
+  text-decoration-color: #000;
+  /* black underline on hover/focus */
+}
+
+/* Desktop layout */
+@media screen and (min-width:800px) {
+
+  h1,
+  h2 {
+    margin-top: .6em;
+    padding-top: 0;
+  }
+
+  .site-title {
+    display: inline-block;
+    border-bottom: 1px solid rgba(255, 255, 255, .35);
+    padding-bottom: 0;
+    margin: .4em 0 6px;
+  }
+
+  aside {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+    text-align: right;
+  }
+
+  aside div {
+    margin-right: 36px;
+    float: right;
+  }
+
+  aside div a {
+    text-align: right;
+    display: block;
+  }
+
+  aside div nav ul.list li {
+    padding: 0 !important;
+    margin: 0;
+    display: block;
+  }
+
+  aside div nav ul.list a {
+    padding: 3px 0;
+    line-height: 1.35;
+  }
+
+  main {
+    margin-left: var(--sidebar-width);
+    width: calc(100vw - var(--sidebar-width));
+  }
+
+  main article {
+    max-width: var(--content-width);
+    margin: 0 36px 2%;
+  }
+
+  /* Front page alignment: match teaser left edge to article pages and remove extra top gap */
+  /* Consistent vertical alignment with sidebar site title */
+  #main {
+    padding-top: 14px;
+  }
+
+  .home-list {
+    padding-top: 0;
+    margin-top: 0;
+  }
+
+  .teaser {
+    margin: 0 36px 1.2em;
+  }
+
+
+
+  footer {
+    margin-left: calc(var(--sidebar-width) + 36px);
+    margin-right: 36px;
+    max-width: var(--content-width);
+  }
+}
+
+/* Mobile adjustments */
+@media screen and (max-width: 799px) {
+  aside {
+    padding: 0;
+  }
+
+  aside div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* name left, menu right */
+    padding: 7px 5%;
+    /* line up with article margins (5%) */
+  }
+
+  .site-title {
+    white-space: nowrap;
+    font-size: clamp(1.05rem, 5.2vw, 1.36rem);
+    line-height: 44px;
+    /* touch target */
+  }
+
+  aside h1 {
+    margin: 0;
+    padding: 0;
+  }
+
+  aside nav {
+    display: inline-block;
+  }
+
+  aside nav ul.list {
+    margin: 0 -8px 0 0;
+    /* cancel the last link's padding so its text meets the right margin */
+    padding: 0;
+    display: inline-flex;
+    /* lay out nav items in a row */
+    align-items: baseline;
+  }
+
+  aside nav ul.list li {
+    margin: 0;
+    font-size: clamp(1rem, 4.8vw, 1.15rem);
+  }
+
+  aside nav ul.list a {
+    display: block;
+    padding: 0 8px;
+    line-height: 44px;
+    /* touch target */
+  }
+
+  /* Mobile: slightly wider content by reducing side gutters */
+  main article {
+    margin: 0 5% 2%;
+    /* was 8% */
+  }
+
+  /* Mobile: match teaser margins to the content gutters */
+  .teaser {
+    margin: 0 5% .8em;
+  }
+
+  /* Mobile: add a bit more breathing room above the first heading/content */
+  #main {
+    padding-top: 16px;
+    /* provide space under the mobile header bar */
+  }
+
+  footer {
+    margin-left: 5%;
+    margin-right: 5%;
+  }
+}
+
+/* Title alignment and decoration cleanup */
+main article header h1 {
+  margin-left: 0;
+  padding-left: 0;
+  display: block;
+}
+
+
+
+/* Figures */
+div.figure {
+  font-size: 90%;
+  color: #6c757d;
+}
+
+div.figure img {
+  vertical-align: middle;
+  line-height: 1;
+  display: inline;
+}
+
+div.figure p {
+  margin: 0;
+}
+
+div.figure p.caption {
+  font-style: italic;
+}
+
+div.figure div.legend {
+  text-align: initial;
+}
+
+div.figure.align-left {
+  text-align: left;
+}
+
+div.figure.align-center {
+  text-align: center;
+}
+
+div.figure.align-right {
+  text-align: right;
+}
+
+/* Utilities */
+.center,
+.text-center {
+  text-align: center;
+}
+
+.align-center,
+.img-center {
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
+.float-left {
+  float: left;
+}
+
+.float-right {
+  float: right;
+}
+
+ul.list {
+  list-style-type: none;
+  margin-top: 0;
+  padding-bottom: 10px;
+  padding-left: 0;
+}
+
+ul.list li {
+  line-height: 1.02;
+  margin-bottom: .2em;
+}
+
+footer {
+  margin-top: 50px;
+  /* don't reset left/right so desktop alignment holds */
+  padding: 14px 0 28px;
+  border-top: 1px solid var(--rule-color);
+  font-size: .875rem;
+  line-height: 1.6;
+  color: #5b6472;
+  clear: both;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* Keep the email and privacy links recognizable as links */
+footer a[href^="mailto:"],
+footer a[href*="/cdn-cgi/l/email-protection"],
+footer a.privacy-link {
+  text-decoration-color: currentColor;
+  text-underline-offset: 3px;
+}
+
+footer .footer-separator {
+  margin: 0 6px;
+}
+
+/* Footer links: subtle black underline appears all at once (match teaser/title spec) */
+footer a,
+footer a:hover,
+footer a:focus-visible {
+  color: inherit;
+  /* no hover color change */
+}
+
+footer a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  /* hidden by default */
+  text-decoration-thickness: 1px;
+  /* match site title line thickness */
+  text-underline-offset: 6px;
+  /* align visually with site title underline spacing */
+  transition: text-decoration-color 140ms ease;
+  background-image: none;
+  /* override global link background underline */
+  text-decoration-skip-ink: auto;
+}
+
+footer a:hover,
+footer a:focus-visible {
+  text-decoration-color: #000;
+  /* black underline on hover/focus */
+}
+
+/* Home list: no separator under the last teaser */
+.home-list article.teaser:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
