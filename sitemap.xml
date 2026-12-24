@@ -6,7 +6,7 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://www.maxnurnus.com/</loc>
-<lastmod>2026-12-24T11:51:09-00:00</lastmod>
+<lastmod>2026-12-24T11:51:23-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
@@ -27,21 +27,21 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://www.maxnurnus.com/archives.html</loc>
-<lastmod>2026-12-24T11:51:09-00:00</lastmod>
+<lastmod>2026-12-24T11:51:23-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.maxnurnus.com/author/max-nurnus.html</loc>
-<lastmod>2026-12-24T11:51:09-00:00</lastmod>
+<lastmod>2026-12-24T11:51:23-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.maxnurnus.com/authors.html</loc>
-<lastmod>2026-12-24T11:51:09-00:00</lastmod>
+<lastmod>2026-12-24T11:51:23-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
@@ -55,21 +55,21 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://www.maxnurnus.com/categories.html</loc>
-<lastmod>2026-12-24T11:51:09-00:00</lastmod>
+<lastmod>2026-12-24T11:51:23-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.maxnurnus.com/category/misc.html</loc>
-<lastmod>2026-12-24T11:51:09-00:00</lastmod>
+<lastmod>2026-12-24T11:51:23-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.maxnurnus.com/category/reviews.html</loc>
-<lastmod>2026-12-24T11:51:09-00:00</lastmod>
+<lastmod>2026-12-24T11:51:23-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
@@ -236,6 +236,13 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 </url>
 
 <url>
+<loc>https://www.maxnurnus.com/soft-power-can-less-be-more/</loc>
+<lastmod>2020-04-15T10:00:00+09:00</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
 <loc>https://www.maxnurnus.com/solo-review-everdell-duo/</loc>
 <lastmod>2025-03-01T10:00:00+09:00</lastmod>
 <changefreq>monthly</changefreq>
@@ -279,21 +286,21 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://www.maxnurnus.com/tag/board-game.html</loc>
-<lastmod>2026-12-24T11:51:09-00:00</lastmod>
+<lastmod>2026-12-24T11:51:23-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.maxnurnus.com/tag/book.html</loc>
-<lastmod>2026-12-24T11:51:09-00:00</lastmod>
+<lastmod>2026-12-24T11:51:23-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://www.maxnurnus.com/tags.html</loc>
-<lastmod>2026-12-24T11:51:09-00:00</lastmod>
+<lastmod>2026-12-24T11:51:23-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
@@ -301,6 +308,13 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://www.maxnurnus.com/the-korean-wave-on-youtube-popularity-meets-insularity/</loc>
 <lastmod>2024-01-07T10:00:00+09:00</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://www.maxnurnus.com/the-semi-public-world-of-influencer-diplomacy-universities-and-think-tanks/</loc>
+<lastmod>2020-02-10T10:00:00+09:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
