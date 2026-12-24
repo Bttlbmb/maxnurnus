@@ -640,26 +640,39 @@ code {
   margin-top: 1rem;
 }
 
-/* Logo as tall as the text, centered on the lowercase letters */
+/* Logo as tall as the text, centered on the capital letters */
 .projects-page h2 img {
   height: 1em;
   aspect-ratio: 1;
   margin-right: 5px;
-  vertical-align: -.2em;
+  vertical-align: -.15em;
 }
 
-/* Project names behave like front-page titles (hover underline appears) */
-#main .projects-page h2 a {
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
-  transition: text-decoration-color 140ms ease;
+/* Logo, name and address are one link. Only the address is underlined */
+#main .projects-page h2 a,
+#main .projects-page h2 a:hover {
+  text-decoration: none;
 }
 
-#main .projects-page h2 a:hover,
 #main .projects-page h2 a:focus-visible {
-  text-decoration-color: #000;
+  outline-offset: 3px;
+}
+
+.projects-page h2 span {
+  margin-left: 6px;
+  color: var(--secondary-text-color);
+  font-size: var(--size-small);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.projects-page h2 a:hover span,
+.projects-page h2 a:focus-visible span {
+  text-decoration-thickness: 2px;
 }
 
 .projects-page p {
@@ -673,7 +686,6 @@ code {
 }
 
 .projects-page h2 + p + p {
-  margin-bottom: 6px;
   color: var(--secondary-text-color);
   font-weight: 300;
   /* like the summaries of articles */
@@ -687,21 +699,19 @@ code {
   text-decoration-color: currentColor;
 }
 
-.projects-page h2 + p + p + p a {
-  display: inline-block;
-}
-
-#main .projects-page h2 + p + p + p a:hover,
-#main .projects-page h2 + p + p + p a:focus-visible {
-  text-decoration-thickness: 2px;
-}
-
 @media screen and (max-width: 799px) {
 
-  /* Touch target, without adding space */
-  .projects-page h2 + p + p + p a {
-    padding: 10px 0;
-    margin: -10px 0;
+  /* Address under the name. Touch target, without adding space */
+  #main .projects-page h2 a {
+    display: inline-block;
+    padding: 4px 0;
+    margin: -4px 0;
+  }
+
+  .projects-page h2 span {
+    display: block;
+    width: fit-content;
+    margin: 2px 0 0;
   }
 }
 
