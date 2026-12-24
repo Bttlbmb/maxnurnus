@@ -568,6 +568,92 @@ code {
   /* black underline on hover/focus */
 }
 
+/* Projects page. Each project is a heading with a logo, then what it is,
+   how it came about, and its address. */
+#main h1#projects {
+  font-size: 1.45rem;
+}
+
+#main .projects-page h2 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  margin: 1.9rem 0 0;
+}
+
+#main .projects-page h2:first-child {
+  margin-top: 1rem;
+}
+
+/* Logo as tall as the text, centered on the lowercase letters */
+.projects-page h2 img {
+  height: 1em;
+  aspect-ratio: 1;
+  margin-right: 5px;
+  vertical-align: -.2em;
+}
+
+/* Project names behave like front-page titles (hover underline appears) */
+#main .projects-page h2 a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 140ms ease;
+}
+
+#main .projects-page h2 a:hover,
+#main .projects-page h2 a:focus-visible {
+  text-decoration-color: #000;
+}
+
+.projects-page p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.projects-page h2 + p {
+  margin: 6px 0 4px;
+}
+
+.projects-page h2 + p + p {
+  margin-bottom: 6px;
+  color: var(--secondary-text-color);
+}
+
+#main .projects-page p a {
+  text-underline-offset: 4px;
+}
+
+#main .projects-page h2 + p + p a {
+  text-decoration-color: #9ca3af;
+}
+
+#main .projects-page h2 + p + p a:hover,
+#main .projects-page h2 + p + p a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.projects-page h2 + p + p + p a {
+  display: inline-block;
+}
+
+#main .projects-page h2 + p + p + p a:hover,
+#main .projects-page h2 + p + p + p a:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+@media screen and (max-width: 799px) {
+
+  /* Touch target, without adding space */
+  .projects-page h2 + p + p + p a {
+    padding: 10px 0;
+    margin: -10px 0;
+  }
+}
+
 /* Desktop layout */
 @media screen and (min-width:800px) {
 
@@ -660,13 +746,17 @@ code {
     align-items: center;
     justify-content: space-between;
     /* name left, menu right */
+    flex-wrap: wrap;
+    /* menu below the name on very narrow screens */
+    column-gap: 14px;
     padding: 7px 5%;
     /* line up with article margins (5%) */
   }
 
   .site-title {
     white-space: nowrap;
-    font-size: clamp(1.05rem, 5.2vw, 1.36rem);
+    font-size: clamp(1.05rem, 4.7vw, 1.36rem);
+    letter-spacing: .01em;
     line-height: 44px;
     /* touch target */
   }
@@ -681,8 +771,9 @@ code {
   }
 
   aside nav ul.list {
-    margin: 0 -8px 0 0;
-    /* cancel the last link's padding so its text meets the right margin */
+    --link-padding: min(1.5vw, 8px);
+    margin: 0 calc(-1 * var(--link-padding));
+    /* cancel the outer links' padding so their text meets the margins */
     padding: 0;
     display: inline-flex;
     /* lay out nav items in a row */
@@ -691,12 +782,12 @@ code {
 
   aside nav ul.list li {
     margin: 0;
-    font-size: clamp(1rem, 4.8vw, 1.15rem);
+    font-size: clamp(.94rem, 4.1vw, 1.15rem);
   }
 
   aside nav ul.list a {
     display: block;
-    padding: 0 8px;
+    padding: 0 var(--link-padding);
     line-height: 44px;
     /* touch target */
   }
