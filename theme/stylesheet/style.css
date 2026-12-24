@@ -675,6 +675,8 @@ code {
 .projects-page h2 + p + p {
   margin-bottom: 6px;
   color: var(--secondary-text-color);
+  font-weight: 300;
+  /* like the summaries of articles */
 }
 
 #main .projects-page p a {
