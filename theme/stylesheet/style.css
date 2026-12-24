@@ -19,12 +19,28 @@
   --border-color: rgba(99, 102, 241, .25);
   /* indigo tint */
   --rule-color: #e5e7eb;
-  /* neutral hairlines: footer, reviews list */
+  /* neutral hairlines: front page, footer, reviews list */
+
+  /* Font sizes. Use these instead of new values, so all pages match.
+     Sizes for phones and narrow windows here, wider screens below. */
+  --size-title: 1.25rem;
+  --size-section: 1.125rem;
+  --size-subsection: 1rem;
+  --size-text: 1rem;
+  --size-small: .875rem;
 
   /* Desktop grid: the sidebar takes what is left of a centered text column */
   --content-width: 700px;
   --sidebar-width: max(200px, calc(50vw - 36px - var(--content-width) / 2));
   /* 36px = gap between sidebar and text */
+}
+
+@media screen and (min-width: 1024px) {
+  :root {
+    --size-title: 1.45rem;
+    --size-section: 1.25rem;
+    --size-subsection: 1.125rem;
+  }
 }
 
 /* Fonts: use system stack to avoid extra assets */
@@ -48,7 +64,7 @@ body {
   background: var(--main-bg-color);
   color: var(--main-text-color);
   font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-  font-size: clamp(0.96rem, 0.5vw + 0.5rem, 1rem);
+  font-size: var(--size-text);
   line-height: 1.58;
 }
 
@@ -60,18 +76,18 @@ h3 {
 }
 
 h1 {
-  font-size: 1.36em;
+  font-size: var(--size-title);
   margin: 0 0 .3em;
   padding-top: 1px;
 }
 
 h2 {
-  font-size: 1.25em;
+  font-size: var(--size-section);
   margin: 1.4em 0 1.03em;
 }
 
 h3 {
-  font-size: 1.36em;
+  font-size: var(--size-subsection);
   margin: 1.5em 0 .75em;
 }
 
@@ -96,11 +112,22 @@ a:hover {
   text-underline-offset: 3px;
 }
 
+/* For screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Teasers layout (simple, text-first) */
 .teaser {
   margin: 0 8% .6em;
   padding-bottom: 1em;
-  border-bottom: 1px dashed rgba(99, 102, 241, .25);
+  border-bottom: 1px solid var(--rule-color);
 }
 
 .teaser-title {
@@ -113,14 +140,14 @@ a:hover {
   opacity: .92;
 }
 
-/* Ensure teaser summary margin overrides generic #summary rule */
-.teaser header #summary {
+/* Ensure teaser summary margin overrides generic .summary rule */
+.teaser header .summary {
   margin: 0 0 .06em;
 }
 
 .teaser-date {
   color: var(--secondary-text-color);
-  font-size: .92em;
+  font-size: var(--size-small);
   font-variant-numeric: tabular-nums;
 }
 
@@ -136,6 +163,18 @@ img {
   height: auto;
   object-fit: contain;
   image-rendering: -webkit-optimize-contrast;
+}
+
+/* No extra space under pictures */
+main article>div p>img:only-child,
+.full-size img {
+  display: block;
+}
+
+/* Charts open at full size (see plugins/article_images.py) */
+.full-size {
+  display: block;
+  cursor: zoom-in;
 }
 
 /* Button chips */
@@ -187,50 +226,49 @@ aside a[aria-current] {
 }
 
 .site-title {
-  font-size: 1.36em;
+  font-size: var(--size-title);
+  /* as large as page titles */
   letter-spacing: .03em;
   text-shadow: 0 2px 6px rgba(0, 0, 0, .2);
 }
 
 /* Tighten title → summary spacing everywhere (index + article) */
-.teaser header h1,
+.teaser-title,
 main article header h1 {
   margin-bottom: .3em !important;
 }
 
-.teaser header h1+p,
-.teaser header h1+#summary,
 main article header h1+p,
-main article header h1+#summary,
-header h1+#summary {
+main article header h1+.summary,
+header h1+.summary {
   margin-top: 0 !important;
 }
 
-/* Guard: if #summary ever gets a top margin from elsewhere */
-#summary {
+/* Guard: if .summary ever gets a top margin from elsewhere */
+.summary {
   margin-top: 0 !important;
 }
 
 /* Add a touch of space below the summary before the date */
-.teaser header #summary,
-main article header #summary {
+.teaser header .summary,
+main article header .summary {
   margin-bottom: .5em !important;
 }
 
 /* Remove default paragraph margins inside summary and stop collapsing */
-.teaser header #summary,
-main article header #summary {
+.teaser header .summary,
+main article header .summary {
   display: flow-root;
 }
 
-.teaser header #summary>p,
-main article header #summary>p {
+.teaser header .summary>p,
+main article header .summary>p {
   margin-top: 0 !important;
 }
 
 /* Optional: keep paragraphs tight as a block; adjust bottom if desired */
-.teaser header #summary>p:last-child,
-main article header #summary>p:last-child {
+.teaser header .summary>p:last-child,
+main article header .summary>p:last-child {
   margin-bottom: 0;
 }
 
@@ -245,25 +283,30 @@ aside nav ul li a:hover {
 }
 
 main article header h1 {
-  /* Match front-page teaser title */
-  font-size: clamp(1.15rem, 0.9rem + 0.8vw, 1.45rem);
+  font-size: var(--size-title);
   font-weight: 600;
   letter-spacing: -0.005em;
   margin: 0 0 .08em;
 }
 
 main article h2 {
-  font-size: clamp(1.28rem, 0.9rem + 1.3vw, 1.68rem);
+  font-size: var(--size-section);
   font-weight: 600;
   margin-top: 1.6em;
   margin-bottom: 0.7em;
 }
 
 main article h3 {
-  font-size: clamp(1.08rem, 0.85rem + 0.8vw, 1.32rem);
+  font-size: var(--size-subsection);
   font-weight: 600;
   margin-top: 1.2em;
   margin-bottom: 0.5em;
+}
+
+/* Break long titles into even lines */
+main article header h1,
+.teaser-title {
+  text-wrap: balance;
 }
 
 /* Ensure heading links are clean */
@@ -298,14 +341,6 @@ main article>div a:not(.btn):focus-visible {
   /* stay black on hover */
 }
 
-/* Lead paragraph */
-main article>div>p:first-of-type {
-  font-size: 1.04em;
-  line-height: 1.6;
-  color: var(--main-text-color);
-  opacity: .98;
-}
-
 /* List markers slightly tinted */
 main article ul li::marker {
   color: var(--main-link-color);
@@ -315,10 +350,7 @@ main article ul li::marker {
 .teaser-title {
   font-weight: 600;
   letter-spacing: -0.005em;
-}
-
-.teaser-title {
-  font-size: clamp(1.15rem, 0.9rem + 0.8vw, 1.45rem);
+  font-size: var(--size-title);
 }
 
 
@@ -356,17 +388,18 @@ main article ul li::marker {
   }
 }
 
-#summary {
+.summary {
   color: var(--main-text-color);
-  font-size: 1.05em;
+  font-size: var(--size-text);
   font-weight: 300;
-  line-height: 1.15;
+  line-height: 1.35;
+  text-wrap: pretty;
   margin: 0 0 .45em;
 }
 
-#date {
+.date {
   color: var(--secondary-text-color);
-  font-size: .9em;
+  font-size: var(--size-small);
   font-weight: 300;
   line-height: 1.15;
 }
@@ -389,7 +422,7 @@ aside div p {
 aside nav ul li {
   display: inline;
   line-height: 1.5em;
-  font-size: 1.2em;
+  font-size: 1.125rem;
   text-transform: lowercase;
 }
 
@@ -422,45 +455,39 @@ main article {
 
 main article header p {
   color: var(--secondary-text-color);
-  font-size: 1.04em;
+  font-size: var(--size-text);
   font-weight: 300;
   margin-bottom: -0.1em;
 }
 
 /* Match teaser summary/date spacing on article pages */
-main article header #summary {
+main article header .summary {
   margin: 0 0 .06em;
   opacity: .92;
 }
 
-main article header #date {
-  font-size: .92em;
+main article header .date {
   font-variant-numeric: tabular-nums;
 }
 
-/* Keep long titles readable as the desktop column narrows. */
+/* One step smaller, so that a long title fits on one line on most desktops */
 @media screen and (min-width: 800px) {
-  header.compact-title {
-    container-type: inline-size;
-  }
-
-  main article header.compact-title h1 {
-    font-size: clamp(14px, 3.2cqi - 2.5px, 20px);
-  }
-
-  .republished header h1 {
-    margin-top: .6em;
+  main article header.compact-title h1,
+  main article header.compact-title .teaser-title {
+    font-size: 1.25rem;
   }
 }
 
-.republished header #summary p {
-  color: inherit;
-  font-size: inherit;
+/* Keep the smaller title level with the site name */
+@media screen and (min-width: 1024px) {
+  main article header.compact-title h1 {
+    margin-top: 3px;
+  }
 }
 
 .publication-note {
   margin: 1.15em 0 1.3em;
-  font-size: .875em;
+  font-size: var(--size-small);
   line-height: 1.5;
   color: var(--secondary-text-color);
   text-wrap: pretty;
@@ -473,9 +500,15 @@ main article > .publication-note a:not(.btn) {
 
 /* Quote bar: match the sidebar background dark blue */
 main article blockquote {
-  margin: 0 10px;
-  padding: 0 30px 0 15px;
+  margin: 0;
+  padding: 0 0 0 15px;
   border-left: 5px solid var(--sidebar-bg-color);
+}
+
+/* Lists: a small indent */
+main article>div>ul,
+main article>div>ol {
+  padding-left: 1.25em;
 }
 
 /* Inline code and pre (stay minimal, light background) */
@@ -540,12 +573,6 @@ code {
   /* was default .6em via desktop heading rules */
 }
 
-/* Reviews page: make section headings smaller (Board Games, Other) */
-.reviews-page>h2 {
-  font-size: 1.14em;
-  /* smaller than global/article h2 clamp */
-}
-
 /* Mobile: title first, date below, the whole row is tappable */
 @media screen and (max-width: 799px) {
   .reviews-item {
@@ -563,7 +590,7 @@ code {
 
   .reviews-date {
     order: 2;
-    font-size: .85em;
+    font-size: var(--size-small);
   }
 
   .reviews-item a::after {
@@ -603,12 +630,7 @@ code {
 
 /* Projects page. Each project is a heading with a logo, then what it is,
    how it came about, and its address. */
-#main h1#projects {
-  font-size: 1.45rem;
-}
-
 #main .projects-page h2 {
-  font-size: 1.25rem;
   line-height: 1.3;
   letter-spacing: -0.005em;
   margin: 1.9rem 0 0;
@@ -642,7 +664,6 @@ code {
 
 .projects-page p {
   margin: 0;
-  font-size: 1rem;
   line-height: 1.5;
   text-wrap: pretty;
 }
@@ -931,7 +952,7 @@ footer {
   /* don't reset left/right so desktop alignment holds */
   padding: 14px 0 28px;
   border-top: 1px solid var(--rule-color);
-  font-size: .875rem;
+  font-size: var(--size-small);
   line-height: 1.6;
   color: #5b6472;
   clear: both;
