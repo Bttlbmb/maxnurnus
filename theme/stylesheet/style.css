@@ -496,6 +496,34 @@ main article > .publication-note a:not(.btn) {
   text-decoration-color: currentColor;
 }
 
+/* Key points at the top of an article, between two hairlines */
+.key-points {
+  margin: 1.2em 0 1.4em;
+  padding: .9em 0 1em;
+  border: solid var(--rule-color);
+  border-width: 1px 0;
+}
+
+main article .key-points h2 {
+  margin: 0 0 .4em;
+  font-size: var(--size-text);
+  line-height: 1.45;
+}
+
+.key-points ul {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.key-points li {
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.key-points li + li {
+  margin-top: .35em;
+}
+
 /* Quote bar: match the sidebar background dark blue */
 main article blockquote {
   margin: 0;
